@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Asistente Visual Discreto de Cuestionarios",
+  "version": "1.0.0",
+  "description": "Indicador discreto de 6x6 píxeles que evalúa opciones de cuestionarios web con Gemini 3.8 Flash.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Asistente de Cuestionarios"
+  }
+}
